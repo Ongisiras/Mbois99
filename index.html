@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id"><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#e8eef7;--card:#fff;--tx:#10234d;--mut:#5b6b8a;--bd:#d6deec;--bl:#0b4fc4;--bl2:#0a3a94;--blbg:#dbe7fb;--ok:#137a3a;--okbg:#d3f0dc;--pd:#c25a00;--pdbg:#ffe0c2}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1220;--card:#161d30;--tx:#e8eefc;--mut:#9fb0d0;--bd:#27314a;--bl:#5b95ff;--bl2:#2f66d6;--blbg:#1b2a4d;--ok:#5fd68a;--okbg:#10301e;--pd:#ffae5c;--pdbg:#3a2410}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.app{display:flex;min-height:100vh;gap:16px;padding:16px;max-width:1200px;margin:0 auto}
+aside{width:220px;flex:none;background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;align-self:flex-start;position:sticky;top:16px}
+.brand{font-weight:800;font-size:19px;color:var(--bl);padding:4px 6px 10px;border-bottom:1px solid var(--bd);margin-bottom:6px}.brand small{display:block;font-size:11px;letter-spacing:.5px;color:var(--mut);font-weight:700}
+.mn{background:none;border:1px solid transparent;color:var(--tx);text-align:left;padding:11px 12px;border-radius:10px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}
+.mn.on{background:var(--blbg);border-color:var(--bl);color:var(--bl)}
+.sf{margin-top:10px;font-size:12px;color:var(--mut);border-top:1px solid var(--bd);padding-top:10px}
+main{flex:1;min-width:0}
+.top{background:var(--card);border-radius:14px 14px 0 0;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top h1{margin:0;font-size:22px}
+.chip{background:var(--bl2);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#0a3a94,#1565e0);color:#fff;padding:18px;border-radius:0 0 14px 14px;margin-bottom:14px}
+.hero h2{margin:0 0 2px;font-size:20px}.hero p{margin:0 0 12px;font-size:13px;opacity:.9}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:14px;color:var(--tx)}
+.card h3{margin:0 0 8px;font-size:16px}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0;font:600 17px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;padding:12px;border-radius:8px;border:1px solid var(--bl);background:var(--card);color:var(--tx)}
+button.pr{background:var(--bl);color:#fff;border:0;border-radius:8px;padding:0 20px;min-height:46px;font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}
+button.pr:disabled{opacity:.5}
+.msg{margin-top:10px;border:1px solid var(--bl);background:var(--blbg);color:var(--bl);border-radius:8px;padding:9px 12px;font-size:14px}
+.msg.w{border-color:var(--pd);background:var(--pdbg);color:var(--pd)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.hd h3{margin:0;font-size:18px}.hd span{font-size:12px;color:var(--mut);background:var(--card);padding:4px 10px;border-radius:6px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.sc{border-radius:10px;padding:12px;text-align:center}.sc b{display:block;font-size:34px;line-height:1.1}.sc small{display:block;font-size:12px}
+.sc.a{background:var(--blbg);color:var(--bl)}.sc.b{background:var(--okbg);color:var(--ok)}.sc.c{background:var(--pdbg);color:var(--pd)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--blbg);text-align:left;padding:9px 10px;font-size:13px}
+td{padding:10px;border-top:1px solid var(--bd);vertical-align:top}
+.bd{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;color:#fff;background:var(--pd)}.bd.ok{background:var(--ok)}
+.nm{font-weight:700}.ds{font-size:12px;color:var(--mut)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.st{font-weight:700;white-space:nowrap}.st.ok{color:var(--ok)}.st.pd{color:var(--pd)}
+.pg{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;min-width:70px}.pg i{display:block;height:100%;background:var(--ok)}
+.act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.hide{display:none!important}
+ol{padding-left:20px;margin:6px 0}li{margin-bottom:6px}
+#ovq{text-transform:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600}
+@media (max-width:760px){.app{flex-direction:column;padding:10px}aside{width:auto;position:static;flex-direction:row;flex-wrap:wrap}.brand,.sf{display:none}.mn{flex:1;text-align:center;padding:9px 6px;font-size:13px}.sum b{font-size:26px}.top h1{font-size:18px}}
+@media print{aside,.act,.hero,.top .chip{display:none}body{background:#fff}.app{display:block}}
+</style></head>
+<body><div class="app">
+<aside><div class="brand">SSC CHECKER<small>AUTO 2000 SINGOSARI</small></div>
+<button class="mn on" data-p="cek">Cek VIN</button><button class="mn" data-p="daftar">Daftar SSC</button><button class="mn" data-p="ovl">SSC Overlook</button>
+<button class="mn" data-p="upload">Upload Data</button><button class="mn" data-p="lap">Laporan</button>
+<div class="sf" id="sf">Memuat…</div></aside>
+<main>
+<div class="top"><h1 id="ttl">Dashboard Cek VIN</h1><span class="chip" id="chip">Online</span></div>
+<section id="p-cek">
+<div class="hero"><h2>Pengecekan SSC Berdasarkan VIN</h2><p>Masukkan VIN / nomor rangka untuk memeriksa status Service Campaign / Recall Toyota pada kendaraan.</p>
+<div class="card" style="margin:0"><h3>Input VIN Kendaraan</h3>
+<div class="row"><input id="vin" maxlength="17" placeholder="Nomor VIN (17 karakter)" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="pr" id="go">Cek</button></div>
+<div class="msg hide" id="msg"></div></div></div>
+<div id="out"></div></section>
+<section id="p-ovl" class="hide">
+<div class="hero"><h2>Cek SSC Overlook Cabang Anda</h2><p>Masukkan nama cabang untuk menampilkan daftar unit yang recall-nya belum diperbaiki: Recall Type, VIN, Service Advisor, Police Reg No, dan Model Type.</p>
+<div class="card" style="margin:0"><h3>Nama Cabang</h3>
+<div class="row"><input id="ovq" list="ovl-outlets" placeholder="Contoh: Singosari" autocomplete="off" spellcheck="false"><button class="pr" id="ovgo">Cari</button><button class="pr" id="ovre" title="Muat ulang data dari spreadsheet" style="background:var(--bl2);padding:0 14px">↻</button></div>
+<datalist id="ovl-outlets"></datalist>
+<div class="msg hide" id="ovmsg"></div></div></div>
+<div id="ovout"></div></section>
+<section id="p-daftar" class="hide"><div class="card"><div class="tw" id="dl"></div></div></section>
+<section id="p-lap" class="hide"><div class="card"><div class="tw" id="lp"></div><div class="act" style="margin-top:10px"><button class="pr" onclick="window.print()">Cetak Laporan PDF</button></div></div></section>
+<section id="p-upload" class="hide"><div class="card"><h3>Perbarui Data (Khusus Admin)</h3><ol>
+<li>Buka spreadsheet data SSC (tombol di bawah).</li>
+<li>Impor file Excel terbaru (<b>File → Import</b>), atau tempel data baru ke sheet <b>Data Recall 1, 2, 3</b>.</li>
+<li>Perbarui teks tanggal di sheet <b>Info</b> sel B1.</li>
+<li>Jalankan menu <b>SSC Toyota → Perbarui Daftar SSC</b> agar Daftar SSC dan Laporan ikut terbaru.</li>
+<li>Data <b>SSC Overlook</b>: perbarui isi sheet <b>Detail Unit Belum Diperbaiki</b> di spreadsheet Overlook dengan header yang sama (Recall Type, VIN, Cabang, Service Advisor, Police Reg No, Model Type). Data di-cache maks. 5 menit; tekan tombol ↻ di halaman SSC Overlook untuk memuat ulang segera.</li></ol>
+<div class="act" style="justify-content:flex-start"><a id="sl" target="_blank"><button class="pr">Buka Spreadsheet SSC</button></a><a id="sl2" target="_blank"><button class="pr">Buka Spreadsheet Overlook</button></a></div></div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf=n=>Number(n).toLocaleString('id-ID');
+const T={cek:'Dashboard Cek VIN',daftar:'Daftar SSC',ovl:'SSC Overlook',upload:'Upload Data',lap:'Laporan'};
+let loaded={},upd='';
+document.querySelectorAll('.mn').forEach(b=>b.onclick=()=>go(b.dataset.p));
+function go(p){
+  document.querySelectorAll('.mn').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  ['cek','daftar','ovl','lap','upload'].forEach(k=>$('p-'+k).classList.toggle('hide',k!==p));
+  $('ttl').textContent=T[p];
+  if(p==='ovl'&&!loaded.o)ovOutlets();
+  if((p==='daftar'||p==='lap')&&!loaded.d){$('dl').textContent=$('lp').textContent='Memuat…';
+    google.script.run.withSuccessHandler(d=>{loaded.d=1;drawList(d)}).withFailureHandler(e=>{$('dl').textContent=$('lp').textContent=e.message}).getDaftar()}
+}
+function drawList(d){
+  if(!d.length){$('dl').innerHTML=$('lp').innerHTML='Belum ada data. Jalankan menu SSC Toyota → Perbarui Daftar SSC di spreadsheet.';return}
+  let a='<table><tr><th>No</th><th>Nama Recall</th><th>Deskripsi</th><th>Total Unit</th></tr>',b='<table><tr><th>Nama Recall</th><th>Total</th><th>Sudah</th><th>Belum</th><th>Progres</th></tr>';
+  d.forEach(r=>{const p=r.total?Math.round(r.ok/r.total*100):0;
+    a+=`<tr><td>${r.no}</td><td class="nm">${esc(r.name)}</td><td class="ds">${esc(r.desc)||'–'}</td><td>${nf(r.total)}</td></tr>`;
+    b+=`<tr><td class="nm">${esc(r.name)}</td><td>${nf(r.total)}</td><td>${nf(r.ok)}</td><td>${nf(r.belum)}</td><td><div class="pg"><i style="width:${p}%"></i></div><span class="ds">${p}%</span></td></tr>`});
+  $('dl').innerHTML=a+'</table>';$('lp').innerHTML=b+'</table>';
+}
+google.script.run.withSuccessHandler(i=>{upd=i.updated||'';$('sf').textContent=upd||'Tanggal data tidak tercatat';$('sl').href=i.url;$('sl2').href=i.buUrl}).withFailureHandler(()=>{$('sf').textContent=''}).getInfo();
+
+/* ===== CEK VIN ===== */
+function msg(t,w){const m=$('msg');m.textContent=t;m.className='msg'+(w?' w':'')}
+function check(){
+  const v=$('vin').value.trim();if(!v){$('out').innerHTML='';$('msg').className='msg hide';return}
+  $('go').disabled=true;$('go').textContent='…';
+  google.script.run.withSuccessHandler(r=>{show(r);rs()}).withFailureHandler(e=>{msg('Gagal: '+(e.message||e),1);rs()}).cekVin(v)}
+function rs(){$('go').disabled=false;$('go').textContent='Cek'}
+function show(r){
+  const o=$('out');o.innerHTML='';
+  if(!r.ok){msg(r.error,1);return}
+  if(!r.found){msg('VIN valid. Tidak terlibat SSC — tidak ditemukan di data recall.');return}
+  msg('VIN valid. Data kendaraan ditemukan di data recall.');
+  const ok=r.items.filter(i=>i.done).length,pd=r.items.length-ok;
+  let h=`<div class="hd"><h3>Hasil Pemeriksaan SSC</h3><span>Diperbarui: ${esc(upd||'-')}</span></div>
+  <div class="sum"><div class="sc a"><small>Jumlah Recall Terlibat</small><b>${r.items.length}</b><small>Kampanye Aktif</small></div>
+  <div class="sc b"><small>Sudah Diperbaiki</small><b>${ok}</b><small>Selesai</small></div>
+  <div class="sc c"><small>Belum Diperbaiki</small><b>${pd}</b><small>Perlu Tindakan</small></div></div>
+  <div class="card"><h3>Detail Recall / SSC</h3><div class="tw"><table><tr><th>Nama Recall</th><th>Deskripsi</th><th>Tanggal Perbaikan</th><th>Status</th></tr>`;
+  r.items.forEach(i=>{h+=`<tr><td><span class="bd ${i.done?'ok':''}">SSC #${i.no}</span><div class="nm">${esc(i.name)}</div></td><td class="ds">${esc(i.desc)||'–'}</td><td>${i.done?esc(i.date):'–'}</td><td class="st ${i.done?'ok':'pd'}">${i.done?'Sudah Diperbaiki':'Belum Diperbaiki'}</td></tr>`});
+  h+=`</table></div><div class="ds" style="margin-top:8px">VIN: ${esc(r.vin)}. Pastikan kendaraan dibawa ke bengkel resmi Toyota untuk penanganan SSC.</div></div>
+  <div class="act"><button class="pr" onclick="window.print()">Cetak Laporan PDF</button></div>`;
+  o.innerHTML=h}
+$('go').onclick=check;$('vin').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+
+/* ===== SSC OVERLOOK (Unit Belum Diperbaiki per Cabang) ===== */
+let ovTok=0;
+function ovMsg(t,w){const m=$('ovmsg');if(!t){m.className='msg hide';return}m.textContent=t;m.className='msg'+(w?' w':'')}
+function ovOutlets(){google.script.run.withSuccessHandler(l=>{loaded.o=1;$('ovl-outlets').innerHTML=l.map(n=>'<option value="'+esc(n)+'">').join('')}).withFailureHandler(()=>{}).getBuBranches()}
+function ovRs(){$('ovgo').disabled=false;$('ovre').disabled=false;$('ovgo').textContent='Cari'}
+function ovGo(force){
+  const q=$('ovq').value.trim();if(!q){ovMsg('Masukkan nama cabang.',1);return}
+  const t=++ovTok;
+  $('ovgo').disabled=true;$('ovre').disabled=true;$('ovgo').textContent='…';
+  google.script.run.withSuccessHandler(r=>{if(t!==ovTok)return;ovRs();if(force===true)loaded.o=0;ovShow(r)}).withFailureHandler(e=>{if(t!==ovTok)return;ovRs();ovMsg('Gagal: '+(e.message||e),1)}).getBelumDiperbaiki(q,force===true)}
+function ovShow(r){
+  const o=$('ovout');o.innerHTML='';
+  if(!r.ok){ovMsg(r.error+(r.options?' Pilihan: '+r.options.join(', ')+'.':''),1);return}
+  ovMsg('');
+  let h=`<div class="hd"><h3>${esc(r.branch)}</h3></div>
+  <div class="sum"><div class="sc c" style="grid-column:1/-1"><small>Unit Belum Diperbaiki</small><b>${nf(r.total)}</b><small>Perlu Tindakan</small></div></div>
+  <div class="card"><div class="tw"><table><tr><th>Recall Type</th><th>VIN</th><th>PKB Date</th><th>Service Advisor</th><th>Police Reg No</th><th>Model Type</th></tr>`;
+  r.items.forEach(i=>{h+=`<tr><td class="nm">${esc(i.recall)||'–'}</td><td class="mono">${esc(i.vin)}</td><td>${esc(i.pkb)||'–'}</td><td>${esc(i.sa)||'–'}</td><td>${esc(i.plate)||'–'}</td><td>${esc(i.model)||'–'}</td></tr>`});
+  o.innerHTML=h+'</table></div></div>'}
+$('ovgo').onclick=()=>ovGo();$('ovre').onclick=()=>ovGo(true);$('ovq').addEventListener('keydown',e=>{if(e.key==='Enter')ovGo()});
+</script></body></html>
